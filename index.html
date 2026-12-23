@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Mortal · 试剑台</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#0c1416;color:#f5e1b4;font-family:"KaiTi","STKaiti","Noto Serif SC",serif}
+main{width:100%;height:100%;position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;text-align:center;background:radial-gradient(ellipse at 50% 12%,#354e50,transparent 58%),linear-gradient(180deg,#172e34,#121d21 66%,#080d11)}
+main[hidden]{display:none}
+main:before,main:after{content:"";position:absolute;inset:auto 0 0;height:68%;background:#101b1f;z-index:-1;clip-path:polygon(0 6%,7% 11%,11% 22%,16% 23%,25% 63%,30% 67%,45% 88%,58% 91%,73% 70%,80% 47%,84% 38%,88% 40%,94% 19%,100% 11%,100% 100%,0 100%)}
+main:after{background:#091013;transform:scaleX(-1);height:44%}
+section{width:min(90vw,540px)}
+h1{font-size:clamp(3rem,9vh,5.75rem);letter-spacing:.23em;text-indent:.23em;margin:2.6vh 0 2vh;font-weight:500;line-height:1.32}
+small{font-size:1rem;color:#d4ad73;letter-spacing:.33em;text-indent:.33em}
+p{font:1rem/1.85 system-ui,sans-serif;color:#d1dad6;min-height:3.7em;margin:2vh 0 3vh}
+button{color:#f4dfb8;background:#211e18b0;border:1px solid #c9ab72;box-shadow:inset 0 0 0 4px #151b1c;letter-spacing:.15em;font:inherit;font-size:1.2rem;padding:.7rem 2.8rem;cursor:pointer}
+button:hover,button:focus{background:#674328;outline:1px solid #f4dfb8;outline-offset:3px}
+footer{font: .92rem/1.6 system-ui,sans-serif;position:absolute;bottom:4%;color:#afc2c2;max-width:92%}
+progress{width:90%;height:.38rem;accent-color:#deb777}
+canvas{width:100vw;height:100vh;display:block;outline:none}
+svg{height:min(17vh,150px);display:block;margin:auto;stroke:#ddbf7c;stroke-width:1;fill:none}
+#support{display:block;color:#c9bb9a;background:transparent;box-shadow:none;border:none;padding:.55rem .95rem;margin:.75rem auto 0;font-size:1rem}
+#support[hidden],button[hidden]{display:none}
+#support:hover,#support:focus{color:#fff1cb}
+#contribution{background:linear-gradient(145deg,#172e30,#101819);color:#f3dfb6;border:1px solid #aa8f60;box-shadow:inset 0 0 0 5px #0f1919,0 30px 90px #000b;padding:clamp(20px,4vw,36px);width:min(90vw,480px)}
+#contribution::backdrop{background:#031011c9;backdrop-filter:blur(4px)}
+#contribution h2{font-size:2rem;color:#ffe1ab;font-weight:400;letter-spacing:.13em;margin:.55em 0}
+#contribution small{font-size:.86rem}
+#contribution p{margin:1rem 0;text-align:left;min-height:0;font:1rem/1.8 system-ui,sans-serif}
+#contribution p+p{color:#afc6c1;font-size:.92rem}
+.choices{display:flex;gap:14px;flex-wrap:wrap;margin-top:1.75rem}
+.choices a,.choices button{flex:1;padding:.8rem .35rem;font:1rem/1.4 system-ui,sans-serif;letter-spacing:.05rem;cursor:pointer;text-align:center;text-decoration:none;min-width:110px}
+.choices a{color:#1e1a14;background:#dfc187;border:1px solid #ead3a5}
+.choices a:hover,.choices a:focus{background:#f9dea6}
+@media (max-height:600px){main{overflow:auto;align-content:center}main svg{height:11vh}h1{font-size:2.6rem;margin:4px}#status{margin:.5rem auto;min-height:0;font-size:.92rem}footer{position:static;font-size:.8rem;margin-top:.7rem}#support{margin-top:.25rem}}
+@media(max-height:380px){main{align-content:start}main svg{display:none}}
+
+</style>
+<canvas id="duel" tabindex="0" aria-label="试剑台 · 五行斗法"></canvas>
+<main id="cover"><section>
+<svg viewBox="-80 -80 160 160" aria-hidden="true">
+<defs><g id="mark"><path d="M0 -77L6 -62 0 -49 -6 -62Z M-4 -46L0 -49 4 -46 M0 -70V-55"/><path d="M-25 -60Q-14 -64 -10 -63 M25 -60Q14 -64 10 -63"/></g></defs>
+<circle r="65" opacity=".5"/><circle r="60"/><circle r="48" stroke-dasharray="1 3"/>
+<path d="M0 -47L28 38 -45 -15 45 -15 -28 38Z" opacity=".65"/>
+<use href="#mark"/><use href="#mark" transform="rotate(72)"/><use href="#mark" transform="rotate(144)"/><use href="#mark" transform="rotate(216)"/><use href="#mark" transform="rotate(288)"/>
+<circle r="14" fill="#192d30"/><path fill="#d3ac69" d="M0 -10L5 0 0 10 -5 0Z"/>
+</svg><h1>试剑台</h1><small>金 木 水 火 土</small>
+<p aria-live="polite" id="status">免登录试玩。可直接入场，或跟练二十一印。<br>手印识别与训练在本机完成，公开版不上传照片。</p>
+<button id="enter" type="button">入场试剑</button><progress hidden id="bar" max="1" value="0"></progress>
+<button id="support" type="button" aria-haspopup="dialog">贡献素材</button></section><footer id="note">请用支持 WebGPU 的电脑浏览器打开</footer></main>
+<dialog id="contribution" aria-labelledby="invitation-title" aria-describedby="invitation-note">
+  <small>手 印 修 习</small>
+  <h2 id="invitation-title">贡献素材</h2>
+  <p id="invitation-note">将离开公开试玩版。请用受邀邮箱登录私密站，选择「自愿采样，完成后预览」重新跟练。如果已在选关界面，先按 F6。</p>
+  <p>本页的个人模型和跟练记录不会转移。私密站仅在你预览并确认后上传手部裁剪图。</p>
+  <div class="choices"><button id="stay" type="button" autofocus>留在这里</button><a id="private" rel="noreferrer" href="https://jadepass-seal-trial.ade-ass-ccess5.workers.dev/?v=6">前往私密站</a></div>
+</dialog>
+
+<div id="study" hidden>
+<style>
+#study{position:fixed;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;text-align:center;z-index:6;color:#f8eaca;font-family:"KaiTi","STKaiti","Kaiti SC","Noto Serif SC","SimSun",serif;font-size:20px;--gold:#efd5a1;--jade:#9ee6d7;--faint:#b9c9c4;--accent:#a9ebd0;--accentRgb:169,235,208;user-select:none;transition:opacity .2s}
+#study[hidden],#study [hidden],#study.live .demoOnly,#study:not(.live) .gameOnly{display:none!important}
+#study *{box-sizing:border-box}
+#study:not(.live){background:#091516}
+#study .scene,#study .air{position:absolute;inset:0}
+#study .scene{background-size:cover;background-position:50% 34%;filter:saturate(.6);opacity:.82}
+#study .air{background:radial-gradient(ellipse 42% 60% at 50% 43%,#061619f7 4%,#06191bec 44%,#03131947 80%,transparent),linear-gradient(180deg,#07151bcb,#08151648 25%,#091e2197 52%,#041213fa 99%),linear-gradient(90deg,#061721a8,#06252c4f 50%,#061721a8)}
+#study.live .air{background:radial-gradient(ellipse 39% 57% at 50% 42%,#041819dc,#05181a9e 52%,transparent 86%);opacity:.98}
+#study .plane{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));text-shadow:0 2px 6px #000b}
+#study .brand{position:absolute;top:31px;left:44px;display:flex;align-items:center;gap:14px;letter-spacing:5px;font-size:24px;color:var(--gold)}
+#study .chop{background:#882924c9;border:1px solid #efb3979e;box-shadow:0 0 0 3px #822b21c9;color:#ffe4d5;letter-spacing:0;border-radius:4px;padding:2px 3px;transform:rotate(-6deg);font-size:23px}
+#study .counter{font:18px Georgia,serif;letter-spacing:3px;color:#dfc499;display:flex;align-items:baseline;gap:10px}
+#study .counter i{height:1px;width:40px;background:linear-gradient(to right,#c9a974,#d4bc8040);align-self:center}
+#study .counter b{font-weight:normal;font-size:24px;color:#ffefcd}
+#study .corner{position:absolute;top:35px;right:46px;color:#d9dacf;font-size:17px;letter-spacing:2px;display:flex;gap:22px;align-items:center}
+#study button{pointer-events:auto;font:inherit;color:inherit;text-shadow:inherit;letter-spacing:2px;appearance:none;background:transparent;outline:0;box-shadow:none;border:0;padding:0;cursor:pointer;transition:color .2s,filter .2s,background .2s}
+#study button:focus-visible{outline:2px solid #ffe4a8;outline-offset:6px}
+#study button:hover{color:#fff7ce;filter:drop-shadow(0 0 5px #ffe19388)}
+#study .corner button{display:flex;align-items:center;gap:7px;color:var(--gold)}
+#study .corner svg{width:22px;height:22px}
+#study svg{display:block;stroke:currentColor;fill:none;stroke-width:1.15;height:auto}
+#study .sealArt{position:absolute;top:18px;left:360px;width:560px;height:560px}
+#study .sealArt>canvas,#study .sealArt>img{display:block;position:absolute;width:100%;height:100%;inset:0;outline:0}
+#study .sealArt #sStamp{width:92%;height:92%;inset:-1% 4% 9%;opacity:.98}
+#study #sHand{cursor:grab;pointer-events:auto;touch-action:none}
+#study #sHand:active{cursor:grabbing}
+#study .ref{position:absolute;top:159px;left:37px;width:286px}
+#study .ref:before,#study .how:before,#study .title:before{content:'';position:absolute;z-index:-1;inset:-72px -90px;background:radial-gradient(ellipse,#061315df 4%,#061315ac 38%,transparent 70%)}
+#study .ref .sec{font-size:16px;letter-spacing:6px;color:#d4c09a}
+#study .ref .name{margin:11px 0 15px;letter-spacing:7px;font-size:43px;line-height:1.2;color:#fff0c8;font-weight:400}
+#study .sep{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+#study .sep:before,#study .sep:after{content:'';width:88px;height:1px;background:linear-gradient(90deg,transparent,#dcb878)}
+#study .sep:after{transform:rotate(180deg)}
+#study .sep i{border:1px solid #ddbd86;width:7px;height:7px;transform:rotate(45deg);box-shadow:0 0 7px #ffcf6260}
+#study .ref img{width:192px;height:144px;object-fit:contain;filter:drop-shadow(0 6px 6px #0006)}
+#study .key{display:flex;align-items:center;justify-content:center;gap:23px;color:var(--jade);font-size:17px;letter-spacing:2px;margin:6px 0 20px}
+#study .key span:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;transform:rotate(45deg);vertical-align:3px;margin-right:10px}
+#study .key span+span{color:#fbd489}
+#study .note{font-size:19px;line-height:1.6;color:#eef3e4;white-space:pre-line}
+#study .how{position:absolute;top:190px;right:35px;width:260px}
+#study .how .step{margin:0 0 12px 48px;text-align:left;display:flex;align-items:center;gap:22px;height:58px;color:#bcc9c4;letter-spacing:3px;font-size:21px;position:relative}
+#study .step b{width:32px;height:32px;transform:rotate(45deg);display:grid;place-items:center;border:1px solid #bca87c88;font-weight:400;position:relative}
+#study .step i{font-style:normal;transform:rotate(-45deg);font-size:16px;letter-spacing:0}
+#study .step:not(:last-of-type):after{position:absolute;content:'';left:15px;bottom:-17px;height:22px;border-right:1px solid #bbab845e}
+#study .how .step.now{color:#ffebbe}
+#study .step.now b{border-color:var(--gold);background:#ad814240;box-shadow:0 0 16px #f7ce7f42,inset 0 0 0 3px #0e1e1e,inset 0 0 0 4px #ddb57677}
+#study .how .step.done{color:var(--jade)}
+#study .step.done b{background:#376656aa;border-color:#a7ebc7aa}
+#study .how .note{font-size:17px;color:#c9d7d0}
+#study .title{position:absolute;left:352px;top:576px;width:576px}
+#study .call{font-size:29px;letter-spacing:6px;color:#fff0c9;min-height:37px}
+#study .desc{font-size:17px;letter-spacing:2px;color:#bdcdc7;min-height:22px;margin-top:8px}
+#study .rail{position:absolute;left:42px;right:42px;top:657px;display:flex;align-items:center;justify-content:center;gap:6px}
+#study .rail button{width:39px;height:40px;font-size:21px;position:relative;color:#c2c7ba;letter-spacing:0}
+#study .rail button[data-here]{color:#ffdf9a}
+#study .rail button[data-done]{color:var(--jade)}
+#study .rail button[data-here]:before{position:absolute;content:'';inset:3px;border:1px solid #ddba7b;transform:rotate(45deg);background:#d7ac4e18;box-shadow:inset 0 0 0 3px #142223,inset 0 0 0 4px #d6b87966,0 0 24px #d099432e}
+#study .rail button:nth-child(6),#study .rail button:nth-child(18){margin-left:31px}
+#study .rail button:nth-child(6):after,#study .rail button:nth-child(18):after{content:'';position:absolute;top:11px;left:-19px;height:18px;width:1px;background:#d7c18e73;transform:rotate(18deg)}
+#study .actions{position:absolute;right:38px;top:442px;width:252px}
+#study .actions button{height:46px;min-width:190px;padding:0 16px;border:1px solid #c9ab72aa;background:linear-gradient(90deg,#43372552,#8565384a,#43372552);box-shadow:inset 0 0 0 3px #12201f,inset 0 0 0 4px #c9ab7245;color:var(--gold);font-size:20px;letter-spacing:4px}
+#study .actions button:hover{background:#674328c9}
+#study .actions .note{margin-top:11px;color:#ced6cc;font-size:16px;letter-spacing:1px}
+#study .rotate{position:absolute;right:32px;top:564px;width:252px;display:flex;justify-content:center;font-size:17px;gap:22px;color:#ddd5bd}
+#study .rotate button{border-bottom:1px solid #b89a6269;padding:5px 0}
+#study.live .rotate{top:514px;right:52px}
+#study .readout{position:absolute;top:409px;width:335px;right:16px;color:#e5e3d5;line-height:1.7;font-size:18px}
+#study.live .title{top:572px}
+#study.live .plane:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07141c9c 0%,transparent 24%,transparent 65%,#051316de 100%);z-index:-1}#study.live .plane:after{content:attr(data-back);position:absolute;left:32px;top:640px;width:280px;height:48px;line-height:48px;font-size:19px;color:#edce95;background:#272923;box-shadow:inset 0 0 0 1px #b69863,inset 0 0 0 4px #17211f,inset 0 0 0 5px #b698635e;pointer-events:none}#study .liveSteps{position:absolute;left:399px;width:482px;top:658px;display:flex;align-items:center;justify-content:space-between;font-size:21px;letter-spacing:3px}
+#study .liveSteps span{color:#c6c7bd;border-bottom:1px solid #d5bd843b;padding-bottom:7px}
+#study .liveSteps span.now{color:#f7ce86;border-color:#f7ce86}
+#study .liveSteps span.done{color:var(--jade);border-color:var(--jade)}
+#study .liveSteps i{height:1px;width:38px;background:#dcc28455}
+</style>
+<div class="scene demoOnly"></div><div class="air"></div>
+<div class="plane">
+ <div class="brand"><span class="chop">印</span><span>试剑台</span><span class="counter"><i></i><b id="sCount"></b>/ 21</span></div>
+ <div class="corner"><span class="demoOnly">本地演示 · 模拟识别</span><span class="gameOnly" id="sCamera"></span><button class="demoOnly" id="sSound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z M15 8q4 4 0 8 M18 5q7 7 0 14"/></svg><span>声音开</span></button></div>
+ <div class="ref">
+  <div class="sec" id="sSection"></div><h2 class="name" id="sName"></h2>
+  <div class="sep"><i></i></div>
+  <img id="sIcon" alt="标准手印正视图" draggable="false">
+  <div class="key"><span id="sLeft">左手</span><span>右手</span></div>
+  <div class="note" id="sHint"></div>
+ </div>
+ <div class="sealArt">
+  <canvas id="sCircle" width="1168" height="1168"></canvas>
+  <img id="sStamp" alt="" hidden>
+  <canvas tabindex="0" aria-label="立体手印，拖动旋转，双击回正" id="sHand" width="1024" height="1024"></canvas>
+  <canvas id="sDust" width="876" height="876"></canvas>
+ </div>
+ <div class="how demoOnly"><div class="step"><b><i>壹</i></b>正面定印</div><div class="step"><b><i>贰</i></b>微转向左</div><div class="step"><b><i>叁</i></b>微转向右</div></div>
+ <div class="actions demoOnly"><button id="sMatch">预演结印</button><div class="note" id="sExplain">空格键也可预演</div></div>
+ <div class="rotate"><button id="sSpin">暂停旋转</button><button id="sReset">正面视角</button></div>
+ <div class="readout gameOnly" id="sSaved"></div>
+ <div class="title"><div class="call" id="sCall" aria-live="polite"></div><div class="desc" id="sDesc"></div></div>
+ <div class="liveSteps gameOnly"><span>正面定印</span><i></i><span>微转向左</span><i></i><span>微转向右</span></div>
+ <div class="rail demoOnly"></div>
+</div>
+</div>
+<script defer src="play/c7554b554b093f6838a6.study.js"></script>
+<script src="trial.js?v=0644a1af8719df3ef2cf"></script>
+</html>
